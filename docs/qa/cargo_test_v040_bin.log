@@ -1,0 +1,164 @@
+   Compiling g920-studio v0.6.1 (<workspace>\g920-studio)
+warning: unused imports: `ConfigView` and `DeviceView`
+  --> src\ui\mod.rs:19:20
+   |
+19 | use crate::model::{ConfigView, DeviceView, Page};
+   |                    ^^^^^^^^^^  ^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src\ui\buttons.rs:142:13
+    |
+142 |         let mut row = div()
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `config`
+  --> src\ui\device.rs:66:37
+   |
+66 | fn device_hero(device: &DeviceView, config: &ConfigView) -> AnyElement {
+   |                                     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_config`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `cx`
+  --> src\ui\overview.rs:55:48
+   |
+55 | fn hero(app: &DeviceView, config: &ConfigView, cx: &mut Context<XstApp>) -> AnyElement {
+   |                                                ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+
+warning: unreachable pattern
+   --> src\ui\theme.rs:194:9
+    |
+175 |         CARD => 0xFFFFFF,
+    |         ---- matches all the relevant values
+...
+194 |         0x101722 => 0xFFFFFF,
+    |         ^^^^^^^^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `cx`
+   --> src\ui\mod.rs:215:30
+    |
+215 | fn device_card(app: &XstApp, cx: &mut Context<XstApp>) -> AnyElement {
+    |                              ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+
+warning: function `empty_snapshot` is never used
+   --> src\bridge.rs:194:4
+    |
+194 | fn empty_snapshot() -> Snapshot {
+    |    ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `read_battery` is never used
+   --> src\bridge.rs:236:8
+    |
+236 | pub fn read_battery() -> Result<(u8, bool, u8), String> {
+    |        ^^^^^^^^^^^^
+
+warning: function `describe_plan` is never used
+   --> src\bridge.rs:351:8
+    |
+351 | pub fn describe_plan(base: &ConfigView, draft: &ConfigView) -> Result<String, String> {
+    |        ^^^^^^^^^^^^^
+
+warning: constant `SENSOR_NAME` is never used
+  --> src\model.rs:13:11
+   |
+13 | pub const SENSOR_NAME: &str = "PMW3395";
+   |           ^^^^^^^^^^^
+
+warning: constant `MAX_DPI` is never used
+  --> src\model.rs:14:11
+   |
+14 | pub const MAX_DPI: u16 = 26000;
+   |           ^^^^^^^
+
+warning: associated function `linked` is never used
+  --> src\model.rs:71:12
+   |
+70 | impl DpiView {
+   | ------------ associated function in this implementation
+71 |     pub fn linked(dpi: u16, color: [u8; 3]) -> Self {
+   |            ^^^^^^
+
+warning: function `kv` is never used
+   --> src\ui\mod.rs:489:8
+    |
+489 | pub fn kv(label: &'static str, value: impl Into<String>, accent: gpui::Hsla) -> Div {
+    |        ^^
+
+warning: function `pure_white` is never used
+  --> src\ui\theme.rs:91:8
+   |
+91 | pub fn pure_white() -> Hsla {
+   |        ^^^^^^^^^^
+
+warning: function `card_inset` is never used
+  --> src\ui\widgets.rs:53:8
+   |
+53 | pub fn card_inset() -> gpui::Div {
+   |        ^^^^^^^^^^
+
+warning: function `caption` is never used
+  --> src\ui\widgets.rs:57:8
+   |
+57 | pub fn caption(label: impl Into<SharedString>) -> gpui::Div {
+   |        ^^^^^^^
+
+warning: variants `Accent` and `Danger` are never constructed
+  --> src\ui\widgets.rs:86:5
+   |
+82 | pub enum ButtonKind {
+   |          ---------- variants in this enum
+...
+86 |     Accent,
+   |     ^^^^^^
+87 |     Danger,
+   |     ^^^^^^
+   |
+   = note: `ButtonKind` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `accent`, `danger`, and `full_width` are never used
+   --> src\ui\widgets.rs:152:12
+    |
+111 | impl Button {
+    | ----------- methods in this implementation
+...
+152 |     pub fn accent(self) -> Self {
+    |            ^^^^^^
+...
+156 |     pub fn danger(self) -> Self {
+    |            ^^^^^^
+...
+170 |     pub fn full_width(mut self) -> Self {
+    |            ^^^^^^^^^^
+
+warning: function `bar` is never used
+   --> src\ui\widgets.rs:327:8
+    |
+327 | pub fn bar(fraction: f32, color: Hsla) -> AnyElement {
+    |        ^^^
+
+warning: function `gradient_card` is never used
+   --> src\ui\widgets.rs:358:8
+    |
+358 | pub fn gradient_card() -> gpui::Div {
+    |        ^^^^^^^^^^^^^
+
+warning: `g920-studio` (bin "g920-studio" test) generated 20 warnings (run `cargo fix --bin "g920-studio" -p g920-studio --tests` to apply 5 suggestions)
+    Finished `test` profile [optimized + debuginfo] target(s) in 4.19s
+     Running unittests src\main.rs (<cargo-target>\debug\build\g920-studio/6ff16cc07fcd723d\out\g920_studio-6ff16cc07fcd723d.exe)
+
+running 2 tests
+test ui::theme::tests::light_palette_has_readable_contrast ... ok
+test ui::theme::tests::theme_round_trips_through_mode_strings ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

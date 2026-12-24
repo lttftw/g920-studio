@@ -1,0 +1,44 @@
+[package]
+name = "g920-studio"
+version = "0.6.1"
+edition = "2024"
+description = "A modern GPUI host for the XST G920PRO (PMW3395 + JM03) gaming mouse"
+license = "MIT"
+
+[lib]
+name = "g920_studio"
+path = "src/lib.rs"
+
+[[bin]]
+name = "g920-studio"
+path = "src/main.rs"
+# The GUI binary has no unit tests of its own; core behaviour is tested through
+# the library and the integration tests in `tests/`.
+test = false
+
+[[bin]]
+name = "xstctl"
+path = "src/bin/xstctl.rs"
+# CLI behaviour is covered by the library/contract tests and manual xstctl runs.
+test = false
+
+[dependencies]
+# Same official GPUI revision that is already cached and known-good on this machine.
+gpui = { git = "https://github.com/zed-industries/gpui.git", rev = "a923622dad256b17ee2b95f64d7d847f510754cd", features = ["image"] }
+gpui_platform = { git = "https://github.com/zed-industries/gpui.git", rev = "a923622dad256b17ee2b95f64d7d847f510754cd", features = ["font-kit", "wayland", "x11"] }
+hidapi = "2.6.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+sha2 = "0.11"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

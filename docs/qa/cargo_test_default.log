@@ -1,0 +1,271 @@
+   Compiling g920-studio v0.6.1 (<workspace>\g920-studio)
+warning: unused imports: `ConfigView` and `DeviceView`
+  --> src\ui\mod.rs:19:20
+   |
+19 | use crate::model::{ConfigView, DeviceView, Page};
+   |                    ^^^^^^^^^^  ^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> src\ui\buttons.rs:142:13
+    |
+142 |         let mut row = div()
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `config`
+  --> src\ui\device.rs:66:37
+   |
+66 | fn device_hero(device: &DeviceView, config: &ConfigView) -> AnyElement {
+   |                                     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_config`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `cx`
+  --> src\ui\overview.rs:55:48
+   |
+55 | fn hero(app: &DeviceView, config: &ConfigView, cx: &mut Context<XstApp>) -> AnyElement {
+   |                                                ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+
+warning: unreachable pattern
+   --> src\ui\theme.rs:194:9
+    |
+175 |         CARD => 0xFFFFFF,
+    |         ---- matches all the relevant values
+...
+194 |         0x101722 => 0xFFFFFF,
+    |         ^^^^^^^^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `cx`
+   --> src\ui\mod.rs:215:30
+    |
+215 | fn device_card(app: &XstApp, cx: &mut Context<XstApp>) -> AnyElement {
+    |                              ^^ help: if this is intentional, prefix it with an underscore: `_cx`
+
+warning: function `empty_snapshot` is never used
+   --> src\bridge.rs:194:4
+    |
+194 | fn empty_snapshot() -> Snapshot {
+    |    ^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `read_battery` is never used
+   --> src\bridge.rs:236:8
+    |
+236 | pub fn read_battery() -> Result<(u8, bool, u8), String> {
+    |        ^^^^^^^^^^^^
+
+warning: function `describe_plan` is never used
+   --> src\bridge.rs:351:8
+    |
+351 | pub fn describe_plan(base: &ConfigView, draft: &ConfigView) -> Result<String, String> {
+    |        ^^^^^^^^^^^^^
+
+warning: constant `SENSOR_NAME` is never used
+  --> src\model.rs:13:11
+   |
+13 | pub const SENSOR_NAME: &str = "PMW3395";
+   |           ^^^^^^^^^^^
+
+warning: constant `MAX_DPI` is never used
+  --> src\model.rs:14:11
+   |
+14 | pub const MAX_DPI: u16 = 26000;
+   |           ^^^^^^^
+
+warning: associated function `linked` is never used
+  --> src\model.rs:71:12
+   |
+70 | impl DpiView {
+   | ------------ associated function in this implementation
+71 |     pub fn linked(dpi: u16, color: [u8; 3]) -> Self {
+   |            ^^^^^^
+
+warning: function `kv` is never used
+   --> src\ui\mod.rs:489:8
+    |
+489 | pub fn kv(label: &'static str, value: impl Into<String>, accent: gpui::Hsla) -> Div {
+    |        ^^
+
+warning: function `pure_white` is never used
+  --> src\ui\theme.rs:91:8
+   |
+91 | pub fn pure_white() -> Hsla {
+   |        ^^^^^^^^^^
+
+warning: function `card_inset` is never used
+  --> src\ui\widgets.rs:53:8
+   |
+53 | pub fn card_inset() -> gpui::Div {
+   |        ^^^^^^^^^^
+
+warning: function `caption` is never used
+  --> src\ui\widgets.rs:57:8
+   |
+57 | pub fn caption(label: impl Into<SharedString>) -> gpui::Div {
+   |        ^^^^^^^
+
+warning: variants `Accent` and `Danger` are never constructed
+  --> src\ui\widgets.rs:86:5
+   |
+82 | pub enum ButtonKind {
+   |          ---------- variants in this enum
+...
+86 |     Accent,
+   |     ^^^^^^
+87 |     Danger,
+   |     ^^^^^^
+   |
+   = note: `ButtonKind` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+
+warning: methods `accent`, `danger`, and `full_width` are never used
+   --> src\ui\widgets.rs:152:12
+    |
+111 | impl Button {
+    | ----------- methods in this implementation
+...
+152 |     pub fn accent(self) -> Self {
+    |            ^^^^^^
+...
+156 |     pub fn danger(self) -> Self {
+    |            ^^^^^^
+...
+170 |     pub fn full_width(mut self) -> Self {
+    |            ^^^^^^^^^^
+
+warning: function `bar` is never used
+   --> src\ui\widgets.rs:327:8
+    |
+327 | pub fn bar(fraction: f32, color: Hsla) -> AnyElement {
+    |        ^^^
+
+warning: function `gradient_card` is never used
+   --> src\ui\widgets.rs:358:8
+    |
+358 | pub fn gradient_card() -> gpui::Div {
+    |        ^^^^^^^^^^^^^
+
+warning: `g920-studio` (bin "g920-studio") generated 20 warnings (run `cargo fix --bin "g920-studio" -p g920-studio` to apply 5 suggestions)
+    Finished `test` profile [optimized + debuginfo] target(s) in 13.12s
+     Running unittests src\lib.rs (<cargo-target>\debug\build\g920-studio/650e6f31d800dfae\out\g920_studio-650e6f31d800dfae.exe)
+
+running 72 tests
+test core::apply::tests::apply_plan_validation_rejects_bad_plans_without_hardware ... ok
+test core::apply::tests::active_dpi_must_stay_below_effective_count ... ok
+test core::apply::tests::dpi_color_patches_use_rgb_and_pair_checksum ... ok
+test core::apply::tests::dry_run_report_has_no_readback ... ok
+test core::apply::tests::dpi_stage_patches_preserve_flags_and_update_high_bits ... ok
+test core::apply::tests::invalid_draft_is_rejected_before_any_planning ... ok
+test core::apply::tests::key_edit_restoring_same_record_is_a_noop ... ok
+test core::apply::tests::main_led_off_block_matches_hardware_zero_layout ... ok
+test core::apply::tests::empty_or_unchanged_dpi_stage_vector_means_no_dpi_edits ... ok
+test core::apply::tests::explicit_noop_values_produce_no_patches ... ok
+test core::apply::tests::dpi_xy_rules_linked_mirror_and_independent ... ok
+test core::apply::tests::key_edit_writes_one_4_byte_record_and_preserves_other_slots ... ok
+test core::apply::tests::key_edit_requires_at_least_one_left_click_and_rejects_media_code ... ok
+test core::apply::tests::dpi_edits_preserve_unedited_axis_and_reserved_bits ... ok
+test core::apply::tests::main_led_patch_is_one_7_byte_block_and_keeps_a7_a8 ... ok
+test core::apply::tests::marquee_uses_a_single_colour_rgb_and_valid_checksum ... ok
+test core::apply::tests::polling_rate_patch_bytes ... ok
+test core::apply::tests::plan_and_report_serialise_to_json ... ok
+test core::apply::tests::scalar_patches_use_the_confirmed_pair_encoding ... ok
+test core::apply::tests::unchanged_draft_produces_no_patches ... ok
+test core::apply::tests::unknown_main_led_mode_is_not_rewritten_by_unrelated_edits ... ok
+test core::config::tests::bad_color_and_key_checksums_are_reported ... ok
+test core::config::tests::bad_dpi_stage_checksum_sets_value_none_but_preserves_raw ... ok
+test core::config::tests::bad_pair_keeps_raw_and_reports_issue ... ok
+test core::config::tests::bad_scalar_pairs_report_issues ... ok
+test core::config::tests::draft_from_config_round_trips_every_editable_field ... ok
+test core::config::tests::draft_validation_accepts_boundaries ... ok
+test core::config::tests::draft_validation_checks_dpi_colors_length ... ok
+test core::config::tests::draft_validation_rejects_bad_dpi_stages ... ok
+test core::config::tests::draft_validation_rejects_bad_values ... ok
+test core::config::tests::hex_helpers ... ok
+test core::config::tests::key_edit_validation_rejects_wrong_index_and_unknown_actions ... ok
+test core::config::tests::main_led_draft_roundtrips_fixture_and_validates_safely ... ok
+test core::config::tests::main_led_tables_and_levels_match_the_original_decoder ... ok
+test core::config::tests::multiplier_bits_are_decoded_as_x100_and_reserved_bits_are_reported ... ok
+test core::config::tests::parses_colors_keys_and_lighting ... ok
+test core::config::tests::parses_the_known_good_device_dump ... ok
+test core::config::tests::parses_the_remaining_scalar_fields ... ok
+test core::config::tests::polling_mapping ... ok
+test core::config::tests::rejects_wrong_dump_length ... ok
+test core::config::tests::verified_key_actions_match_original_keyinfo_encoder ... ok
+test core::dpi::tests::boundary_values_encode_to_the_confirmed_bytes ... ok
+test core::dpi::tests::checksum_detects_corruption ... ok
+test core::dpi::tests::decode_is_the_inverse_of_encode_for_every_supported_value ... ok
+test core::dpi::tests::dump_stages_decode_to_the_expected_values ... ok
+test core::config::tests::serialises_with_hex_bytes_and_reads_back ... ok
+test core::dpi::tests::edit_only_rewrites_the_edited_axis_and_preserves_the_rest ... ok
+test core::dpi::tests::editing_a_stage_with_multiplier_bits_is_semantically_correct ... ok
+test core::dpi::tests::independent_x_and_y_are_supported ... ok
+test core::dpi::tests::invalid_values_are_rejected ... ok
+test core::dpi::tests::multiplier_bits_are_decoded_as_x100 ... ok
+test core::dpi::tests::re_encoding_dump_stages_is_byte_identical ... ok
+test core::hid::tests::interface_role_matching_uses_usage_page_and_usage ... ok
+test core::hid::tests::session_and_snapshot_types_are_send ... ok
+test core::hid::tests::sha256_of_the_fixture_matches_the_report ... ok
+test core::hid::tests::write_eeprom_rejects_bad_arguments_before_touching_hid ... ok
+test core::protocol::tests::checksum_matches_captured_requests ... ok
+test core::protocol::tests::checksum_wraps_mod_256 ... ok
+test core::protocol::tests::eeprom_read_request_layout ... ok
+test core::protocol::tests::eeprom_write_request_layout ... ok
+test core::protocol::tests::event_detection ... ok
+test core::protocol::tests::parses_valid_battery_response_fixture ... ok
+test core::protocol::tests::parses_valid_eeprom_read_response ... ok
+test core::protocol::tests::parses_valid_profile_and_connect_responses ... ok
+test core::protocol::tests::rejects_bad_checksum ... ok
+test core::protocol::tests::rejects_bad_length ... ok
+test core::protocol::tests::rejects_bad_report_id ... ok
+test core::protocol::tests::rejects_nonzero_status_strictly ... ok
+test core::protocol::tests::rejects_unknown_response_command ... ok
+test core::protocol::tests::rejects_wrong_command ... ok
+test core::protocol::tests::request_validation_rejects_bad_sizes_and_ranges ... ok
+test core::protocol::tests::unknown_or_dangerous_commands_are_not_modelled ... ok
+
+test result: ok. 72 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests\core_contract.rs (<cargo-target>\debug\build\g920-studio/8945d9eb4af27e38\out\core_contract-8945d9eb4af27e38.exe)
+
+running 14 tests
+test battery_fixture_matches_the_live_capture ... ok
+test captured_requests_have_the_expected_bytes ... ok
+test apply_safe_offsets_are_inside_the_decoded_window_and_labelled ... ok
+test dpi_and_color_edits_produce_the_correct_bytes ... ok
+test corrupt_checksums_are_reported_not_silently_dropped ... ok
+test draft_from_config_is_clean_and_noop ... ok
+test plan_only_changes_requested_fields ... ok
+test dpi_codec_vectors_from_the_pmw3395_analysis ... ok
+test dpi_xy_and_preservation_semantics ... ok
+test validation_rejects_unsupported_edits_before_planning ... ok
+test fixture_hash_matches_the_documented_dump ... ok
+test profile_and_connect_fixtures ... ok
+test protocol_strictness ... ok
+test config_decodes_the_captured_dump ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\hardware.rs (<cargo-target>\debug\build\g920-studio/eaf97adbd1e5cc04\out\hardware-eaf97adbd1e5cc04.exe)
+
+running 2 tests
+test live_readonly_snapshot ... ignored, requires a connected XST G920PRO; read-only hardware test
+test live_same_value_write_roundtrip ... ignored, writes the same bytes back; requires --ignored AND XST_ALLOW_WRITE_TEST=1
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests g920_studio
+
+running 2 tests
+test src\core\mod.rs - core (line 15) - compile ... ok
+test src\lib.rs - (line 7) - compile ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+all doctests ran in 0.80s; merged doctests compilation took 0.62s

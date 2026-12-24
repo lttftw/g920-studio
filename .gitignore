@@ -1,0 +1,13 @@
+/target/
+/screens/
+*.tmp
+
+# Local build / test scratch
+/test_*.log
+/build_*.log
+/run_out.txt
+/run_err.txt
+
+# Release artifacts (kept on disk / attached to releases, not in git)
+/dist/
+/installer/payload/G920Studio.exe
