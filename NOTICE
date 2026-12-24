@@ -1,0 +1,18 @@
+G920 Studio NOTICE
+==================
+
+Third-party assets and components:
+
+* Icons in `assets/icons/` are from Lucide (https://lucide.dev) and are
+  licensed under the ISC License. See `assets/icons/LICENSE-LUCIDE.txt`.
+* GPUI is used as a Git dependency under its Apache-2.0 terms. See
+  `installer/payload/LICENSE-GPUI-APACHE.txt`.
+* Rust dependencies are listed, with license identifiers, in
+  `installer/payload/THIRD-PARTY-NOTICES.txt`.
+
+Clean-room notice:
+
+G920 Studio is an independent clean-room implementation based on the public
+JM03 HID protocol and interoperability research. It does not include, modify,
+or redistribute the original `OemDrv.exe`, the original installer, or any
+mouse firmware or driver.

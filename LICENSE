@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Third-party assets:
-
-* Icons in `assets/icons/` are from Lucide (https://lucide.dev) and are
-  licensed under the ISC License. See `assets/icons/LICENSE-LUCIDE.txt`.
-* GPUI is used as a Git dependency under its own Apache-2.0/MIT terms.
-
-G920 Studio is an independent clean-room implementation based on the public
-JM03 HID protocol and interoperability research in `../_analysis/`. It does
-not include, modify, or redistribute the original `OemDrv.exe` or any mouse
-firmware.

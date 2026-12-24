@@ -29,7 +29,7 @@
 3. 运行中再安装：Restart Manager 找到并关闭 G920 Studio，安装退出 0，无需重启。
 4. 静默卸载退出 0：安装目录、开始菜单组、HKCU 卸载项全部删除；`%LOCALAPPDATA%\G920Studio` 卸载前后均为 70 文件 / 68 备份（保留）；无残留进程。
 
-**交付哈希**：安装器 `77545d9ed5285c8f80d76df0e4b512c9684637d232121ebf7b5a596b613562f8`（5.88 MB）；静态 GUI `9f9225ce57e40e73e831a383efa7ebf9d7708a5bfc3984de348f835dbe78c1e2`（13.52 MB）；`xstctl.exe` 仍为仓库开发用 `3b0a8e01…dafc`，不随安装包分发。详细：[`installer_v061.md`](../../../_analysis/installer/installer_v061.md)。
+**交付哈希**：安装器 `a4308bc96541a9c6938957d64f4e37884156e1a2882b52de4b8baeeb79b25c5e`（5.88 MB）；静态 GUI `9f9225ce57e40e73e831a383efa7ebf9d7708a5bfc3984de348f835dbe78c1e2`（13.52 MB）；`xstctl.exe` 仍为仓库开发用 `3b0a8e01…dafc`，不随安装包分发。详细：[`installer_v061.md`](../../../_analysis/installer/installer_v061.md)。
 
 ## v0.6.0 总览事实化、页头精简、移除只读模式（2026-12-24 11:44–11:55）
 
